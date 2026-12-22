@@ -131,11 +131,6 @@ L’application utilise **deux composants**, l’API FastAPI et l’interface St
 - Les résultats ne doivent pas servir seuls à prendre des décisions affectant les clients.
 - Il convient de vérifier la qualité des données saisies et des fichiers importés.
 
-##  Auteur
-
-**Jaafar Ahmed**  
-GitHub : [@jaafar50ahmed-debug](https://github.com/jaafar50ahmed-debug)  
-Projet : [TourismPulse](https://github.com/jaafar50ahmed-debug/Tourismpulse-app/tree/main/tourismpulse-app)
 
 ---
 
