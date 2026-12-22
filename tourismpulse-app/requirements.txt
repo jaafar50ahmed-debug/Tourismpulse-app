@@ -1,0 +1,12 @@
+# Versions identiques à celles utilisées pour entraîner et sauvegarder le modèle.
+# IMPORTANT : scikit-learn doit être EXACTEMENT la version qui a produit le fichier .joblib.
+# Si vous réentraînez le modèle sur Colab, mettez ici la version affichée par `import sklearn; print(sklearn.__version__)`.
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+joblib==1.6.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+streamlit==1.67.0
+requests==2.34.2
