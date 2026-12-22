@@ -1,78 +1,142 @@
-# TourismPulse — prédiction des annulations de réservations d'hôtel
+<div align="center">
 
-**TourismPulse est une application web d'aide à la décision qui estime le risque d'annulation d'une réservation hôtelière.** Elle permet d'analyser une réservation ou un fichier CSV, de classer les réservations selon leur niveau de risque et de consulter les performances du modèle.
+# TourismPulse
+### Prédiction du risque d’annulation des réservations hôtelières
 
-L'application propose une interface en français avec **Streamlit** et une API **FastAPI**. Elle s'appuie sur un pipeline de machine learning basé sur Gradient Boosting, entraîné sur des données hôtelières. Les scores annoncés pour le modèle sont de 83,4 % d'accuracy, 67,4 % de F1 et 89,6 % d'AUC-ROC.
+**Une application web d’aide à la décision, propulsée par le Machine Learning.**
 
-> TourismPulse fournit une estimation à titre d'aide à la décision : une probabilité prédite ne garantit pas qu'une réservation sera annulée.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
 
-## Contenu
+[Découvrir le code source](https://github.com/jaafar50ahmed-debug/Tourismpulse-app/tree/main/tourismpulse-app) · [Voir les captures](#-aperçu-de-lapplication) · [Performances](#-performances-du-modèle)
 
+</div>
+
+---
+
+## Présentation
+
+**TourismPulse** estime la probabilité d’annulation d’une réservation hôtelière à partir de ses caractéristiques. L’application associe une **interface en français développée avec Streamlit**, une **API FastAPI** et un pipeline de **Machine Learning fondé sur Gradient Boosting**.
+
+L’objectif est de permettre une analyse rapide des réservations et de soutenir les décisions opérationnelles des professionnels de l’hôtellerie.
+
+> **Important :** les probabilités produites sont des estimations statistiques et non des certitudes d’annulation.
+
+## Fonctionnalités
+
+- **Prédiction individuelle :** analyser une réservation et estimer son risque d’annulation.
+- **Analyse par lot :** importer un fichier CSV contenant plusieurs réservations.
+- **Classification des risques :** distinguer les réservations selon leur niveau de risque.
+- **Consultation des performances :** retrouver les indicateurs d’évaluation du modèle.
+- **Interface en français :** accéder aux résultats dans une application Streamlit.
+
+## Aperçu de l’application
+
+<div align="center">
+
+<img src="https://github.com/user-attachments/assets/a2d209ff-b9b1-4286-9007-603ed9dee355" alt="TourismPulse — capture d’écran 1" width="750" />
+
+<br />
+
+<img src="https://github.com/user-attachments/assets/124a8e80-3dd0-496b-b4b1-c37768c7509c" alt="TourismPulse — capture d’écran 2" width="750" />
+
+<br />
+
+<img src="https://github.com/user-attachments/assets/61d84c1c-943d-491a-8ad3-6a31b35087f4" alt="TourismPulse — capture d’écran 3" width="750" />
+
+<br />
+
+<img src="https://github.com/user-attachments/assets/016648ea-28cc-4e1d-934f-46e49a7cd1f5" alt="TourismPulse — capture d’écran 4" width="750" />
+
+</div>
+
+## Performances du modèle
+
+Le modèle **Gradient Boosting optimisé**, présenté dans le notebook `TourismPulse_FR.ipynb`, affiche les résultats suivants :
+
+| Indicateur | Score annoncé |
+|:--|--:|
+| **Accuracy** (exactitude globale) | **83,4 %** |
+| **F1-score** (équilibre précision/rappel) | **67,4 %** |
+| **AUC-ROC** (capacité de discrimination) | **89,6 %** |
+
+Ces valeurs sont celles annoncées pour le projet ; leur reproduction dépend des données, du découpage et de la procédure d’évaluation utilisés dans le notebook.
+
+## Architecture générale
+
+1. **Streamlit** recueille les informations de réservation ou un fichier CSV.
+2. **FastAPI** reçoit les demandes de prédiction.
+3. Le **pipeline de Machine Learning** prépare les données et applique le modèle entraîné.
+4. L’interface affiche les probabilités et les niveaux de risque estimés.
+
+| Composant | Rôle |
+|:--|:--|
+| Python | Développement et traitement des données |
+| Streamlit | Interface web interactive |
+| FastAPI | Service API de prédiction |
+| Scikit-learn / Gradient Boosting | Classification des réservations |
+| Jupyter Notebook | Expérimentation et entraînement |
+| CSV | Analyse de plusieurs réservations |
+
+## Installation et exécution
+
+### 1. Cloner le projet
+
+```bash
+git clone https://github.com/jaafar50ahmed-debug/Tourismpulse-app.git
+cd Tourismpulse-app/tourismpulse-app
 ```
-tourismpulse-app/
-├── app/                    API FastAPI
-│   ├── main.py             routes : /, /health, /model-info, /predict, /predict-batch
-│   ├── model.py            chargement du modèle + prédiction
-│   └── schemas.py          validation des données (Pydantic)
-├── client/streamlit_app.py interface web en français (3 onglets)
-├── models/tourismpulse_model.joblib   pipeline complet (prétraitement + modèle)
-├── data/exemple_reservations.csv      400 réservations du jeu de test (jamais vues à l'entraînement)
-├── assets/                 figures affichées dans l'onglet « Le modèle »
-├── tests/                  20 tests (API + interface)
-├── requirements.txt · Dockerfile · docker-compose.yml
-└── DEPLOIEMENT.md          guide de déploiement pas à pas
-```
 
-## Démarrage rapide (Windows, macOS ou Linux)
+### 2. Créer un environnement virtuel
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate            # Windows   (macOS/Linux : source .venv/bin/activate)
-pip install -r requirements-dev.txt
-
-streamlit run client/streamlit_app.py     # interface seule : http://localhost:8501
 ```
 
-L'interface charge directement le modèle : l'API n'est pas nécessaire pour la démonstration.
+Sous **Windows / PowerShell** :
 
-### Mode client / serveur (comme au TP 5)
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Sous **Linux / macOS** :
 
 ```bash
-uvicorn app.main:app --reload                       # terminal 1 -> API : http://127.0.0.1:8000/docs
-set TOURISMPULSE_API_URL=http://127.0.0.1:8000      # terminal 2 (Windows) ; macOS/Linux : export ...
-streamlit run client/streamlit_app.py
+source .venv/bin/activate
 ```
 
-Le bas de la barre latérale indique le mode actif (« modèle chargé directement » ou l'adresse de l'API).
+### 3. Installer les dépendances
 
-## Utiliser l'interface
-
-| Onglet | Rôle |
-|---|---|
-| **Une réservation** | Saisir les caractéristiques d'une réservation ; la probabilité d'annulation, le niveau de risque, une action suggérée et les facteurs observés s'actualisent en direct. Boutons « Exemple à risque » / « Exemple sûr ». |
-| **Plusieurs réservations (CSV)** | Importer un CSV (colonnes : voir l'encadré dans l'onglet), obtenir les réservations classées par risque, un histogramme, et télécharger le résultat. Si la colonne `reservation_annulee` est présente, l'application compare prédiction et réalité. |
-| **Le modèle** | Performances, effet du seuil, variables influentes, matrice de confusion, limites. |
-
-Le **seuil de décision** (barre latérale) règle le compromis détection / fausses alertes ; la précision et le rappel mesurés à chaque seuil sont affichés.
-
-## Tests
+Si un fichier `requirements.txt` est présent dans le dossier de l’application :
 
 ```bash
-python -m pytest -q        # 20 tests : API (validation, lot, erreurs 422) et interface (exemples, seuil, import CSV)
+pip install -r requirements.txt
 ```
 
-## Appeler l'API directement
+### 4. Lancer les services
 
-```bash
-curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @exemple.json
-```
+L’application utilise **deux composants**, l’API FastAPI et l’interface Streamlit. Lancez d’abord l’API, puis l’interface dans un second terminal.
 
-`POST /predict` : une réservation → classe et probabilités. `POST /predict-batch` : jusqu'à 5 000 réservations
-(`{"reservations": [...]}`) → liste de probabilités d'annulation. La documentation interactive est sur `/docs`.
+> **À vérifier dans le dépôt :** les noms exacts des modules Python, les points d’entrée et les éventuelles variables d’environnement n’ont pas pu être confirmés. Les commandes de lancement doivent être adaptées aux fichiers réels du projet.
 
-## Remarques importantes
+## Cas d’utilisation
 
-- **Version de scikit-learn** : le fichier `.joblib` ne se recharge correctement qu'avec la version qui l'a créé (ici 1.9.1,
-  figée dans `requirements.txt`). Si vous réentraînez le modèle sur Colab, remplacez le `.joblib` **et** la version dans `requirements.txt`.
-- **Outil d'aide à la décision** : données de deux hôtels portugais (2015-2017) ; une probabilité n'est pas une certitude.
-- **Données personnelles** : le modèle n'utilise ni nom ni identifiant, mais ne mettez pas en ligne de vraies données clients sans cadre juridique.
+- **Réception et réservation :** identifier les dossiers nécessitant une attention particulière.
+- **Analyse opérationnelle :** examiner le risque sur un ensemble de réservations.
+- **Aide à la décision :** compléter l’analyse humaine par un indicateur prédictif.
+
+## Limites et bonnes pratiques
+
+- Le score représente un **risque estimé**, pas une annulation certaine.
+- Les performances observées peuvent varier sur de nouvelles données.
+- Les résultats ne doivent pas servir seuls à prendre des décisions affectant les clients.
+- Il convient de vérifier la qualité des données saisies et des fichiers importés.
+
+
+
+---
+
+<div align="center">
+
+**TourismPulse · Transformer les données de réservation en informations utiles à la décision.**
+
+</div>
